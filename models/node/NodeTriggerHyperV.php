@@ -172,8 +172,6 @@ PS, [ 'names' => $names ]);
 	$cfg = (array)($node['config'] ?? []);
 	$old = (array)($data['vms'] ?? []);
 	$first = empty($data['started']);
-	if (!$first && array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-	    throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 	$when = ($cfg['when'] ?? 'stops') === 'any' ? 'any' : 'stops';
 	$rep = !empty($cfg['replication']);
 	$rec = !empty($cfg['recoveries']);

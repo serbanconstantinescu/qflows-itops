@@ -176,8 +176,6 @@ class NodeTriggerGlpi extends \models\wf\WfNode {
 	$g = self::client($wf, $cfg, self::TIMEOUT);
 	try {
 	    $first = ($data['mode'] ?? null) !== $mode;
-	    if (!$first && array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-		throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 	    if ($mode === 'created') {
 		if ($first) {
 		    [ $rows ] = $g->search('Ticket', $F::criteria('', '', []), 1, [ 'forcedisplay' => [ $F::F_ID ], 'sort' => $F::F_ID, 'order' => 'DESC' ]);

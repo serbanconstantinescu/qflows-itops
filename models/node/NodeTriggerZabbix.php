@@ -193,8 +193,6 @@ class NodeTriggerZabbix extends \models\wf\WfNode {
 	$cfg = (array)($node['config'] ?? []);
 	$old = (array)($data['problems'] ?? []);
 	$first = empty($data['started']);
-	if (!$first && array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-	    throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 	$current = self::current($wf, $cfg, self::TIMEOUT);
 
 	$events = [];

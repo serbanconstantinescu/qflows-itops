@@ -18,7 +18,7 @@ return function($req, $resp, $type) {
     if ($key === '' || $secret === '' || !hash_equals($secret, $key))
 	$this->requireBearer($secret);
     $raw = $this->body($req);
-    $this->requireRunnable($wf, $live);
+    $this->requireRunnable($wf);
 
     $data = json_decode($raw, true);
     if (!is_array($data) || array_is_list($data)) {

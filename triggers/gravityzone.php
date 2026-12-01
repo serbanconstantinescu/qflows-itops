@@ -21,7 +21,7 @@ return function($req, $resp, $type) {
     if ($events === null)
 	$this->refuse(400, 'No events (expected params.events)');
 
-    $this->requireRunnable($wf, $live);
+    $this->requireRunnable($wf);
 
     $types = NodeTriggerGravityZone::chosenTypes($cfg);
     $kept = array_values(array_filter($events, fn($e) => is_array($e) && (!$types || in_array((string)($e['module'] ?? ''), $types, true))));

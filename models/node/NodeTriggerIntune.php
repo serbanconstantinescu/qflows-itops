@@ -179,8 +179,6 @@ class NodeTriggerIntune extends \models\wf\WfNode {
 	    $ids = array_values(array_unique(array_map(fn($r) => (string)($r['id'] ?? ''), $rows)));
 	    if ($first)
 		return [ [ 'mode' => $mode, 'ids' => $ids ], [] ];
-	    if (array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-		throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 	    $before = array_flip(array_map('strval', (array)($data['ids'] ?? [])));
 	    $new = array_slice(array_values(array_filter($ids, fn($id) => $id !== '' && !isset($before[$id]))), 0, self::MAX_RUNS);
 	    $devices = [];
@@ -196,8 +194,6 @@ class NodeTriggerIntune extends \models\wf\WfNode {
 	    $keep = array_values(array_filter($ids, fn($id) => !isset($later[$id])));
 	    $data = [ 'mode' => $mode, 'ids' => $truncated ? array_values(array_unique(array_merge($keep, array_keys($before)))) : $keep ];
 	} else {
-	    if (array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-		throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 	    $floor = (int)$data['floor'];
 	    $since = (int)$data['since'];
 	    $seen = [];

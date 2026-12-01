@@ -14,7 +14,7 @@ return function($req, $resp, $type) {
 	$this->refuse(413, 'Request body too large');
     $this->requireBearer($cfg['secret'] ?? '');
     $raw = $this->body($req);
-    $this->requireRunnable($wf, $live);
+    $this->requireRunnable($wf);
 
     $data = json_decode($raw, true);
     $value = (is_array($data) && !array_is_list($data) ? self::clean($data) : [ 'raw' => mb_substr($raw, 0, 100000) ]) + [ 'received_at' => $this->receivedAt ];

@@ -149,8 +149,6 @@ class NodeTriggerWazuh extends \models\wf\WfNode {
 	    $t = ($newest ? self::ms($newest[0]) : null) ?? (int)floor(microtime(true) * 1000);
 	    return [ [ 'floor' => $t, 'since' => $t, 'seen' => [] ], [] ];
 	}
-	if (array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-	    throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 
 	$floor = (int)$data['floor'];
 	$since = (int)$data['since'];

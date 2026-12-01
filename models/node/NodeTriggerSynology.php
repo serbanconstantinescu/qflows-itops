@@ -296,8 +296,6 @@ class NodeTriggerSynology extends \models\wf\WfNode {
     //one check: [ the new state data, the executions started ]; over MAX_RUNS: the state kept as it was (the next check finds the events again)
     public static function check($wf, array $node, array $data) {
 	$cfg = (array)($node['config'] ?? []);
-	if (!empty($data['started']) && array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-	    throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 	[ $all, $new ] = self::eventsOf($data, self::current($wf, $cfg, self::TIMEOUT), $cfg);
 	$chosen = self::chosen($cfg);
 	$events = array_values(array_filter($all, fn($ev) => in_array($ev['event'], $chosen, true)));

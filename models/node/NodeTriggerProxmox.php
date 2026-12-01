@@ -174,8 +174,6 @@ class NodeTriggerProxmox extends \models\wf\WfNode {
 	$cfg = (array)($node['config'] ?? []);
 	if (empty($data['since']))
 	    return [ [ 'since' => time(), 'seen' => [] ], [] ];
-	if (array_filter($wf->validateFlow(), fn($i) => $i['level'] == 'error'))
-	    throw new \Exception("workflow `{$wf->name}` has errors and cannot run");
 	$cred = \models\Credential::findFor($wf, (string)($cfg['credential'] ?? ''), 'proxmox');
 	if (!$cred)
 	    throw new \Exception('Proxmox task: the credential is no longer available');
