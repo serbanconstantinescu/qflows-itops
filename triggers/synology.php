@@ -8,7 +8,7 @@
 */
 
 return function($req, $resp, $type) {
-    [ $entry, $wf, $live, $node ] = $this->triggerOf($type, (string)($req->query['id'] ?? ''));
+    [ $wf, $live, $node ] = $this->triggerOf($type, (string)($req->query['id'] ?? ''));
     $cfg = (array)$node['config'];
     $this->requirePost();
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > \data\Constants::MAX_REQUEST_BODY)
@@ -31,6 +31,6 @@ return function($req, $resp, $type) {
 	return;
     }
     $value['received_at'] = $this->receivedAt;
-    $exe = $this->startRun($live, $entry, 'synology-notification', $cfg, 'dsm', $value, "Synology notification ({$value['category']}): " . mb_substr($value['title'], 0, 200));
+    $exe = $this->startRun($live, 'synology-notification', $cfg, 'dsm', $value, "Synology notification ({$value['category']}): " . mb_substr($value['title'], 0, 200));
     $resp->sendJSON([ 'execution' => (string)$exe->_id, 'state' => 'accepted' ]);
 };

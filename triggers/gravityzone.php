@@ -10,7 +10,7 @@
 use \plugins\ITOps\models\node\NodeTriggerGravityZone;
 
 return function($req, $resp, $type) {
-    [ $entry, $wf, $live, $node ] = $this->triggerOf($type, (string)($req->query['id'] ?? ''));
+    [ $wf, $live, $node ] = $this->triggerOf($type, (string)($req->query['id'] ?? ''));
     $cfg = (array)$node['config'];
     $this->requirePost();
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > NodeTriggerGravityZone::MAX_BODY)
@@ -34,7 +34,7 @@ return function($req, $resp, $type) {
     $left = max(0, count($runs) - NodeTriggerGravityZone::MAX_RUNS);
     $started = 0;
     foreach(array_slice($runs, 0, NodeTriggerGravityZone::MAX_RUNS) as $value) {
-	$this->startRun($live, $entry, 'gravityzone', $cfg, 'gz', $value,
+	$this->startRun($live, 'gravityzone', $cfg, 'gz', $value,
 	    'GravityZone ' . (isset($value['events']) ? \util\Format::plural($value['count'], 'event') : 'event ' . ($value['module'] ?? '?')) . ' received');
 	$started++;
     }

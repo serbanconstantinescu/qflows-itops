@@ -7,7 +7,7 @@
 */
 
 return function($req, $resp, $type) {
-    [ $entry, $wf, $live, $node ] = $this->triggerOf($type, (string)($req->query['id'] ?? ''));
+    [ $wf, $live, $node ] = $this->triggerOf($type, (string)($req->query['id'] ?? ''));
     $cfg = (array)$node['config'];
     $this->requirePost();
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > \data\Constants::MAX_REQUEST_BODY)
@@ -18,6 +18,6 @@ return function($req, $resp, $type) {
 
     $data = json_decode($raw, true);
     $value = (is_array($data) && !array_is_list($data) ? self::clean($data) : [ 'raw' => mb_substr($raw, 0, 100000) ]) + [ 'received_at' => $this->receivedAt ];
-    $exe = $this->startRun($live, $entry, 'fortigate', $cfg, 'fgt', $value, 'FortiGate event received' . (isset($value['logid']) ? " (log {$value['logid']})" : ''));
+    $exe = $this->startRun($live, 'fortigate', $cfg, 'fgt', $value, 'FortiGate event received' . (isset($value['logid']) ? " (log {$value['logid']})" : ''));
     $resp->sendJSON([ 'execution' => (string)$exe->_id, 'state' => 'accepted' ]);
 };
