@@ -135,7 +135,7 @@ class NodeTriggerProxmox extends \models\wf\WfNode {
     }
 
     //a task for the variable: its fields, start and end as ISO 8601, failed, its last log lines
-    protected static function value(\plugins\ITOps\util\Proxmox $pve, array $t) {
+    protected static function taskValue(\plugins\ITOps\util\Proxmox $pve, array $t) {
 	$log = '';
 	try {
 	    $lines = (array)$pve->request('GET', "/nodes/{$t['node']}/tasks/" . rawurlencode((string)$t['upid']) . '/log', [ 'start' => 0, 'limit' => 1000 ]);
@@ -199,7 +199,7 @@ class NodeTriggerProxmox extends \models\wf\WfNode {
 	    if ((int)$t['endtime'] === $last)
 		$lastIds[] = (string)$t['upid'];
 	}
-	$tasks = array_map(fn($t) => self::value($pve, $t), $new);
+	$tasks = array_map(fn($t) => self::taskValue($pve, $t), $new);
 	$name = \util\Validator::isIdentifier((string)($cfg['variable'] ?? '')) ? (string)$cfg['variable'] : 'task';
 	$values = !$tasks ? [] : (($cfg['runs'] ?? 'each') === 'batch' ? [ [ 'tasks' => $tasks, 'count' => count($tasks) ] ] : $tasks);
 	$started = [];
@@ -221,7 +221,7 @@ class NodeTriggerProxmox extends \models\wf\WfNode {
 	try {
 	    $pve = $cred->client($wf->aid, 30);
 	    $list = self::ended($pve, $cfg);
-	    $t = $list ? self::value($pve, end($list)) : null;
+	    $t = $list ? self::taskValue($pve, end($list)) : null;
 	} catch (\Throwable $e) {
 	    return [ 'executions' => [], 'message' => 'Proxmox task: ' . $e->getMessage() ];
 	}
