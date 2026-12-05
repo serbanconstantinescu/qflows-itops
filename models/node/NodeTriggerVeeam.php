@@ -143,7 +143,7 @@ class NodeTriggerVeeam extends \models\wf\WfNode {
 	$q = [ 'endedAfterFilter' => (string)$data['since'], 'stateFilter' => 'Stopped', 'orderColumn' => 'EndTime', 'orderAsc' => true, 'resultFilter' => $results ?: array_keys(self::RESULTS) ];
 	$job = trim((string)($cfg['job'] ?? ''));
 	if ($job !== '')
-	    $q['jobIdFilter'] = preg_match(NodeAppVeeam::UUID, $job) ? strtolower($job) : self::jobIdByName($vbr, $job);
+	    $q['jobIdFilter'] = \util\Validator::rule('uuid', $job) ? strtolower($job) : self::jobIdByName($vbr, $job);
 	[ $sessions ] = $vbr->all('/api/v1/sessions', $q, 2000);
 
 	$seen = array_flip(array_map('strval', (array)($data['seen'] ?? [])));
@@ -195,7 +195,7 @@ class NodeTriggerVeeam extends \models\wf\WfNode {
 	    $q = [ 'stateFilter' => 'Stopped', 'orderColumn' => 'EndTime', 'orderAsc' => false, 'resultFilter' => $results ?: array_keys(self::RESULTS), 'limit' => 1 ];
 	    $job = trim((string)($cfg['job'] ?? ''));
 	    if ($job !== '')
-		$q['jobIdFilter'] = preg_match(NodeAppVeeam::UUID, $job) ? strtolower($job) : self::jobIdByName($vbr, $job);
+		$q['jobIdFilter'] = \util\Validator::rule('uuid', $job) ? strtolower($job) : self::jobIdByName($vbr, $job);
 	    $session = $vbr->request('GET', '/api/v1/sessions', $q)['data'][0] ?? null;
 	} catch (\Throwable $e) {
 	    return [ 'executions' => [], 'message' => 'Veeam event: ' . $e->getMessage() ];

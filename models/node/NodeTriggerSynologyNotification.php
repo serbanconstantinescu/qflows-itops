@@ -57,7 +57,7 @@ class NodeTriggerSynologyNotification extends \models\wf\WfNode {
 
     //brought in by an import (util\Transfer): the address and setup made again from the step's token and secret (the address holds both)
     public static function forTransfer(array $config) {
-	if (!preg_match('/^[a-f0-9]{48}$/', (string)($config['secret'] ?? '')))
+	if (!\util\Validator::rule('hex', (string)($config['secret'] ?? ''), 'any', [ 'length' => 48 ]))
 	    $config['secret'] = bin2hex(random_bytes(24));
 	$url = \V::app()->createAbsoluteUrl('/trigger/synology/' . (string)($config['token'] ?? '')) . '?key=' . $config['secret'];
 	return [ 'url' => $url, 'setup' => self::setup($url) ] + $config;
@@ -78,7 +78,7 @@ class NodeTriggerSynologyNotification extends \models\wf\WfNode {
 
     public function validates($options = []) {
 	$valid = parent::validates($options);
-	if (!preg_match('/^[a-f0-9]{48}$/', (string)$this->cfg('secret', ''))) {
+	if (!\util\Validator::rule('hex', (string)$this->cfg('secret', ''), 'any', [ 'length' => 48 ])) {
 	    $this->errors('config', 'missing secret (remove the step and add it again)');
 	    $valid = false;
 	}

@@ -221,7 +221,7 @@ class NodeAppSynoFiles extends NodeAppSynology {
 	    case 'shareLink':
 		$path = self::path($value('path'));
 		$expires = $text('expires');
-		if ($expires !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $expires))
+		if ($expires !== '' && !\util\Validator::rule('dateFormat', $expires, 'any', [ 'format' => 'Y-m-d' ]))
 		    throw new \RuntimeException('Expires on: a date as YYYY-MM-DD, not `' . mb_substr($expires, 0, 40) . '`');
 		$password = $text('linkPassword');
 		$d = $this->call('SYNO.FileStation.Sharing', 'create', [ 'path' => $path, 'password' => $password !== '' ? $password : null,

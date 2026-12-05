@@ -25,7 +25,6 @@ class Intune {
     const MAX_ANSWER = 20 * 1024 * 1024;
     const MAX_WAIT = 30;
     const PATH = '#^/[A-Za-z0-9/_.,:~@%+=()\'$-]*$#';
-    const GUID = '/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/';
 
     //the check suite's server: its address replaces both GRAPH and LOGIN
     public static $testing = null;
@@ -180,7 +179,7 @@ class Intune {
 	if (is_array($value))
 	    $value = $value['id'] ?? '';
 	$v = trim(\util\Expression::toText($value));
-	if (!preg_match(self::GUID, $v) && !preg_match('/^[A-Za-z0-9_-]{1,128}$/', $v))
+	if (!\util\Validator::rule('uuid', $v) && !preg_match('/^[A-Za-z0-9_-]{1,128}$/', $v))
 	    throw new \RuntimeException("{$label}: not an id: `" . mb_substr($v, 0, 60) . '`');
 	return $v;
     }

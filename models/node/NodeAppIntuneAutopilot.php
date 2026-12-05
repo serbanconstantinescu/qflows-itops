@@ -68,7 +68,7 @@ class NodeAppIntuneAutopilot extends NodeAppIntune {
 	if (is_array($value) && isset($value['id']))
 	    return \plugins\ITOps\util\Intune::id($value['id']);
 	$t = trim(\util\Expression::toText($value));
-	if (preg_match(\plugins\ITOps\util\Intune::GUID, $t))
+	if (\util\Validator::rule('uuid', $t))
 	    return $t;
 	if ($t === '')
 	    throw new \RuntimeException('Device: empty');

@@ -45,7 +45,7 @@ class NodeAppFgtBanned extends NodeAppFortiGate {
 	    case 'ban':
 		$ips = \util\Ip::addresses($value('ips'), 'IP addresses', self::MAX_IPS);
 		$m = trim((string)$value('minutes'));
-		if ($m === '' || !preg_match('/^\d+$/', $m) || (int)$m > 525600)
+		if (!\util\Validator::rule('integer', $m, 'any', [ 'max' => 525600 ]))
 		    throw new \RuntimeException("For (minutes): from 0 to 525600, not `{$m}`");
 		$minutes = (int)$m;
 		$r = $this->change('POST', '/api/v2/monitor/user/banned/add_users', [ 'ip_addresses' => $ips, 'expiry' => $minutes * 60 ]);

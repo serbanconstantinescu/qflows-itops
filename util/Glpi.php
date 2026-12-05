@@ -270,7 +270,7 @@ class Glpi {
 	if (preg_match('~[?&]id=(\d+)~', $v, $m))
 	    $v = $m[1];
 	$v = ltrim($v, '#');
-	if (!preg_match('/^\d{1,12}$/', $v) || (int)$v < 1)
+	if (!\util\Validator::rule('integer', $v, 'any', [ 'digits' => 12, 'min' => 1 ]))
 	    throw new \RuntimeException("{$label}: not an id (a number, e.g. 12): `" . mb_substr($v, 0, 60) . '`');
 	return (int)$v;
     }

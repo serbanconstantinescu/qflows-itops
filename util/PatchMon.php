@@ -23,7 +23,6 @@ namespace plugins\ITOps\util;
 
 class PatchMon {
     const MAX_ANSWER = 20 * 1024 * 1024;
-    const UUID = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
 
     public static $testing = false;
 
@@ -164,7 +163,7 @@ class PatchMon {
 	$v = trim(\util\Expression::toText($value));
 	if ($v === '')
 	    throw new \RuntimeException("{$label}: empty");
-	if (preg_match(self::UUID, $v))
+	if (\util\Validator::rule('uuid', $v))
 	    return strtolower($v);
 	if (!preg_match('/^[A-Za-z0-9_.:-]{1,253}$/', $v))
 	    throw new \RuntimeException("{$label}: not a host id or name: `" . mb_substr($v, 0, 80) . '`');

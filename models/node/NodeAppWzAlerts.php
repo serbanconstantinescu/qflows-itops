@@ -73,7 +73,7 @@ class NodeAppWzAlerts extends NodeAppWazuh {
 	    $filters[] = [ 'range' => [ 'rule.level' => [ 'gte' => (int)$v['minLevel'] ] ] ];
 	$agents = self::names($v['agents'] ?? '', [ 'id', 'name' ]);
 	if ($agents) {
-	    $ids = array_values(array_filter($agents, fn($a) => preg_match('/^\d+$/', $a)));
+	    $ids = array_values(array_filter($agents, fn($a) => \util\Validator::rule('integer', $a)));
 	    $names = array_values(array_diff($agents, $ids));
 	    $any = [];
 	    if ($ids)

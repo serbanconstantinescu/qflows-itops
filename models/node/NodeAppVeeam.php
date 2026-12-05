@@ -33,7 +33,6 @@ abstract class NodeAppVeeam extends \models\wf\WfNode {
     const LISTS = [];
     const MAX_ITEMS = 10000;
     const MAX_TIMEOUT = 3600;
-    const UUID = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i';
 
     //the client of the run
     protected $vbr = null;
@@ -240,7 +239,7 @@ abstract class NodeAppVeeam extends \models\wf\WfNode {
 	$v = trim(\util\Expression::toText($value));
 	if ($v === '')
 	    throw new \RuntimeException("{$label}: empty");
-	if (!preg_match(self::UUID, $v))
+	if (!\util\Validator::rule('uuid', $v))
 	    throw new \RuntimeException("{$label}: not an id: `" . mb_substr($v, 0, 64) . '`');
 	return strtolower($v);
     }
@@ -250,7 +249,7 @@ abstract class NodeAppVeeam extends \models\wf\WfNode {
 	$v = trim(\util\Expression::toText(is_array($value) ? ($value['id'] ?? '') : $value));
 	if ($v === '')
 	    throw new \RuntimeException('Job: empty');
-	if (preg_match(self::UUID, $v))
+	if (\util\Validator::rule('uuid', $v))
 	    return strtolower($v);
 	[ $jobs ] = $this->vbr->all('/api/v1/jobs', [ 'nameFilter' => $v ], 500);
 	$found = array_values(array_filter($jobs, fn($j) => strcasecmp((string)($j['name'] ?? ''), $v) === 0));

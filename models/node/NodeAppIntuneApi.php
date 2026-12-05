@@ -33,7 +33,7 @@ class NodeAppIntuneApi extends NodeAppIntune {
     protected function runOperation($operation, \Closure $text, \Closure $value) {
 	$method = isset(self::METHODS[(string)$this->cfg('method', 'GET')]) ? (string)$this->cfg('method', 'GET') : 'GET';
 	$path = preg_replace('~^https://graph\.microsoft\.com~i', '', $text('path'));
-	if ($path === '' || preg_match('~^https?://~i', $path))
+	if (!\util\Validator::rule('apiPath', $path))
 	    throw new \RuntimeException('Path: from /v1.0/ or /beta/');
 	$query = $this->jsonOf('query', 'Query');
 	array_walk_recursive($query, function(&$v) {

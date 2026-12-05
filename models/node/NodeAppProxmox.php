@@ -289,7 +289,7 @@ abstract class NodeAppProxmox extends \models\wf\WfNode {
 	$v = trim(\util\Expression::toText(is_array($value) ? ($value['node'] ?? '') : $value));
 	if ($v === '')
 	    throw new \RuntimeException("{$label}: empty");
-	if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9.-]{0,62}$/', $v))
+	if (!\util\Validator::rule('hostname', $v))
 	    throw new \RuntimeException("{$label}: not a node name: `" . mb_substr($v, 0, 64) . '`');
 	return $v;
     }
@@ -299,7 +299,7 @@ abstract class NodeAppProxmox extends \models\wf\WfNode {
 	$v = trim(\util\Expression::toText($value));
 	if ($v === '' && $default !== null)
 	    return $default;
-	if (!preg_match('/^-?\d+$/', $v) || (int)$v < $min || (int)$v > $max)
+	if (!\util\Validator::rule('integer', $v, 'any', [ 'signed' => true, 'min' => $min, 'max' => $max ]))
 	    throw new \RuntimeException("{$label}: a whole number from {$min} to {$max}, not `" . mb_substr($v, 0, 32) . '`');
 	return (int)$v;
     }

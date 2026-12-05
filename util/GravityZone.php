@@ -147,7 +147,7 @@ class GravityZone {
     //a file of the console (e.g. a report's download link), with the key, into $sink
     public function download($url, $sink, $maxBytes) {
 	$url = (string)$url;
-	if (!preg_match('~^https?://~i', $url))
+	if (!\util\Validator::rule('httpUrl', $url))
 	    throw new \RuntimeException('not a download address');
 	//the key goes only to the console's own host
 	$o = $this->options();

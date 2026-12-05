@@ -239,7 +239,7 @@ abstract class NodeAppGlpi extends \models\wf\WfNode {
 	$t = trim(\util\Expression::toText($value));
 	if ($t === '')
 	    return null;
-	if (preg_match('/^\d{1,12}$/', $t))
+	if (\util\Validator::rule('integer', $t, 'any', [ 'digits' => 12 ]))
 	    return (int)$t;
 	$parts = array_map('trim', explode('>', $t));
 	[ $found ] = $this->glpi->items("/{$itemtype}", [ 'searchText' => [ 'name' => end($parts) ] ], 200);
@@ -257,7 +257,7 @@ abstract class NodeAppGlpi extends \models\wf\WfNode {
 	$t = trim(\util\Expression::toText($value));
 	if ($t === '')
 	    return null;
-	if (preg_match('/^\d{1,12}$/', $t))
+	if (\util\Validator::rule('integer', $t, 'any', [ 'digits' => 12 ]))
 	    return (int)$t;
 	if (str_contains($t, '@')) {
 	    [ $rows ] = $this->glpi->search('User', [ [ 'field' => 5, 'searchtype' => 'contains', 'value' => $t ] ], 20, [ 'forcedisplay' => [ 2, 1, 5 ] ]);

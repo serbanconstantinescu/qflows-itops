@@ -72,16 +72,12 @@ class NodeAppIntuneDevices extends NodeAppIntune {
     // ------------------------------------------------------------------------------------
     //values
 
-    public static function adminUrl($id) {
-	return 'https://intune.microsoft.com/#view/Microsoft_Intune_Devices/DeviceSettingsMenuBlade/~/overview/mdmDeviceId/' . rawurlencode((string)$id);
-    }
-
     //a device of an answer, simplified (see the header); `fields` all of them
     public static function deviceOf(array $d) {
 	unset($d['@odata.context'], $d['@odata.etag']);
 	return [
 	    'id' => $d['id'] ?? null,
-	    'url' => isset($d['id']) ? self::adminUrl($d['id']) : null,
+	    'url' => isset($d['id']) ? 'https://intune.microsoft.com/#view/Microsoft_Intune_Devices/DeviceSettingsMenuBlade/~/overview/mdmDeviceId/' . rawurlencode((string)$d['id']) : null,
 	    'name' => $d['deviceName'] ?? null,
 	    'user' => ($d['userPrincipalName'] ?? '') !== '' ? $d['userPrincipalName'] : null,
 	    'userName' => ($d['userDisplayName'] ?? '') !== '' ? $d['userDisplayName'] : null,
@@ -121,7 +117,7 @@ class NodeAppIntuneDevices extends NodeAppIntune {
 	if (is_array($value) && isset($value['id']))
 	    return \plugins\ITOps\util\Intune::id($value['id']);
 	$t = trim(\util\Expression::toText($value));
-	if (preg_match(\plugins\ITOps\util\Intune::GUID, $t))
+	if (\util\Validator::rule('uuid', $t))
 	    return $t;
 	if ($t === '')
 	    throw new \RuntimeException('Device: empty');

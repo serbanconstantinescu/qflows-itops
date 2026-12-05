@@ -47,7 +47,7 @@ class NodeAppGzBlocklist extends NodeAppGravityZone {
 	if (count($hashes) > self::MAX_HASHES)
 	    throw new \RuntimeException('Hashes: ' . count($hashes) . ', at most ' . self::MAX_HASHES . ' in one step');
 	foreach($hashes as $h) {
-	    if (!preg_match('/^[0-9a-f]{' . $length . '}$/', $h))
+	    if (!\util\Validator::rule('hex', $h, 'any', [ 'length' => $length, 'lower' => true ]))
 		throw new \RuntimeException("Hashes: not a {$label} hash: `" . mb_substr($h, 0, 80) . '`');
 	}
 	return $hashes;

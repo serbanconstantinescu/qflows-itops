@@ -77,7 +77,7 @@ class NodeAppPmPatching extends NodeAppPatchMon {
 	if (is_array($value))
 	    $value = $value['patch_run_id'] ?? $value['id'] ?? '';
 	$v = trim(\util\Expression::toText($value));
-	if (!preg_match(\plugins\ITOps\util\PatchMon::UUID, $v))
+	if (!\util\Validator::rule('uuid', $v))
 	    throw new \RuntimeException('Run: not a patch run id: `' . mb_substr($v, 0, 80) . '`');
 	return strtolower($v);
     }

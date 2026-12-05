@@ -62,7 +62,7 @@ class NodeAppWzManager extends NodeAppWazuh {
 	    case 'rules':
 		$ids = self::names($value('ruleIds'));
 		foreach($ids as $id) {
-		    if (!preg_match('/^\d+$/', $id))
+		    if (!\util\Validator::rule('integer', $id))
 			throw new \RuntimeException("Rules: not a rule's id: `" . mb_substr($id, 0, 64) . '`');
 		}
 		return $this->listOf('/rules', [ 'search' => $text('search'), 'level' => $text('level'), 'group' => $text('group'), 'rule_ids' => $ids ], 'rule');

@@ -93,7 +93,7 @@ class NodeTriggerGravityZone extends \models\wf\WfNode {
 
     public function validates($options = []) {
 	$valid = parent::validates($options);
-	if (!preg_match('/^[a-f0-9]{48}$/', (string)$this->cfg('secret', ''))) {
+	if (!\util\Validator::rule('hex', (string)$this->cfg('secret', ''), 'any', [ 'length' => 48 ])) {
 	    $this->errors('config', 'missing secret (remove the step and add it again)');
 	    $valid = false;
 	}

@@ -289,7 +289,7 @@ abstract class NodeAppWazuh extends \models\wf\WfNode {
 	$v = trim(\util\Expression::toText($value));
 	if ($v === '')
 	    throw new \RuntimeException("{$label}: empty");
-	if (!preg_match('/^\d{1,10}$/', $v))
+	if (!\util\Validator::rule('integer', $v, 'any', [ 'digits' => 10 ]))
 	    throw new \RuntimeException("{$label}: not an agent's id: `" . mb_substr($v, 0, 64) . '`');
 	return str_pad($v, 3, '0', STR_PAD_LEFT);
     }

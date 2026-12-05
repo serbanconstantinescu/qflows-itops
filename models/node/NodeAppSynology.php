@@ -171,10 +171,6 @@ abstract class NodeAppSynology extends \models\wf\WfNode {
     // ------------------------------------------------------------------------------------
     //running
 
-    protected function timeoutSeconds() {
-	return max(1, min(self::MAX_TIMEOUT, (int)$this->cfg('timeout', 60)));
-    }
-
     public function execute($edgeId = null) {
 	//the settings through settingValue() (as they are when the step runs as a tool: AgentToolTrait)
 	$this->settingVars = $this->varsForSettings();
@@ -184,7 +180,7 @@ abstract class NodeAppSynology extends \models\wf\WfNode {
 	$cred = \models\Credential::findFor($this->exec, (string)$this->cfg('credential', ''), 'synology');
 	if (empty($cred))
 	    throw new \ErrorException(static::$label . ': the credential is no longer available');
-	$this->nas = $cred->client($this->exec->aid, $this->timeoutSeconds());
+	$this->nas = $cred->client($this->exec->aid, max(1, min(self::MAX_TIMEOUT, (int)$this->cfg('timeout', 60))));
 
 	$name = (string)$this->cfg('variable', static::$defaultVariable);
 	try {

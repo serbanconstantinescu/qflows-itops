@@ -49,7 +49,7 @@ class NodeAppSfosWeb extends NodeAppSophos {
 	    if (str_contains($p, '://'))
 		$p = (string)parse_url($p, PHP_URL_HOST);
 	    $p = rtrim($p, '.');
-	    if (!preg_match('/^(?=.{1,253}$)(\*\.)?([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/', $p))
+	    if (!\util\Validator::rule('hostname', $p, 'any', [ 'wildcard' => true, 'domain' => true ]))
 		throw new \RuntimeException("{$label}: not a domain: `" . mb_substr($p, 0, 64) . '`');
 	    $list[] = $p;
 	}

@@ -115,8 +115,8 @@ class NodeAppZbxHosts extends NodeAppZabbix {
 		    $address = $text('address');
 		    if ($address === '')
 			throw new \RuntimeException('Address: empty (or choose no interface)');
-		    $ip = filter_var($address, FILTER_VALIDATE_IP) !== false;
-		    if (!$ip && !preg_match('/^[A-Za-z0-9.-]{1,253}$/', $address))
+		    $ip = \util\Validator::rule('ip', $address);
+		    if (!$ip && !\util\Validator::rule('hostname', $address))
 			throw new \RuntimeException("Address: not an IP address or a DNS name: `" . mb_substr($address, 0, 80) . '`');
 		    $iface = [ 'type' => (int)$type, 'main' => 1, 'useip' => $ip ? 1 : 0, 'ip' => $ip ? $address : '', 'dns' => $ip ? '' : $address, 'port' => self::PORTS[$type] ];
 		    if ($type === '2')

@@ -37,7 +37,7 @@ class NodeAppWzResponse extends NodeAppWazuh {
 	$where = $ids === null ? 'every agent' : \util\Format::plural(count($ids), 'agent');
 	if ($operation === 'block') {
 	    $ip = $text('ip');
-	    if (filter_var($ip, FILTER_VALIDATE_IP) === false)
+	    if (!\util\Validator::rule('ip', $ip))
 		throw new \RuntimeException('IP address: not an address: `' . mb_substr($ip, 0, 64) . '`');
 	    $script = (string)$this->cfg('script', 'firewall-drop');
 	    if (!isset(self::SCRIPTS[$script]))

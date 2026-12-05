@@ -138,11 +138,6 @@ class NodeTriggerCheckmk extends \models\wf\WfNode {
 	    'acknowledged' => [ 'type' => 'boolean' ], 'inDowntime' => [ 'type' => 'boolean' ] ] ] ];
     }
 
-    //the key of a problem
-    protected static function problemKey(array $p) {
-	return $p['kind'] === 'host' ? $p['host_name'] : $p['host_name'] . '|' . $p['service'];
-    }
-
     //the current problems of the step's site (acknowledged and in downtime too: they are left out of the runs, not of the state)
     protected static function current($wf, array $cfg, $timeout) {
 	$cred = \models\Credential::findFor($wf, (string)($cfg['credential'] ?? ''), 'checkmk');
@@ -185,7 +180,7 @@ class NodeTriggerCheckmk extends \models\wf\WfNode {
 	$events = [];
 	$now = [];
 	foreach($current as $p) {
-	    $key = self::problemKey($p);
+	    $key = $p['kind'] === 'host' ? $p['host_name'] : $p['host_name'] . '|' . $p['service'];
 	    $prev = $old[$key] ?? null;
 	    $fire = !$first && self::eligible($p, $cfg) && ($prev === null || (int)$prev['state'] !== $p['state'] || empty($prev['fired']));
 	    $same = $prev !== null && (int)$prev['state'] === $p['state'];

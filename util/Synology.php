@@ -247,7 +247,7 @@ class Synology {
     protected static function checkName($api, $method) {
 	if (!preg_match('/^SYNO(\.[A-Za-z0-9_]+)+$/', (string)$api))
 	    throw new \RuntimeException("not a DSM API name: `" . mb_substr((string)$api, 0, 80) . '`');
-	if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', (string)$method))
+	if (!\util\Validator::rule('identifier', (string)$method))
 	    throw new \RuntimeException("not a method name: `" . mb_substr((string)$method, 0, 80) . '`');
     }
 

@@ -54,7 +54,7 @@ class NodeAppIntunePolicies extends NodeAppIntune {
 	if (is_array($value) && isset($value['id']))
 	    return \plugins\ITOps\util\Intune::id($value['id'], 'Policy');
 	$t = trim(\util\Expression::toText($value));
-	if (preg_match(\plugins\ITOps\util\Intune::GUID, $t))
+	if (\util\Validator::rule('uuid', $t))
 	    return $t;
 	[ $all ] = $this->intune->pages($base, [ '$select' => 'id,displayName' ], self::MAX_ITEMS);
 	$found = array_values(array_filter($all, fn($p) => strcasecmp((string)($p['displayName'] ?? ''), $t) === 0));

@@ -281,7 +281,7 @@ class NodeAppNcDns extends NodeAppNamecheap {
 		    $to = trim((string)(is_array($f) ? ($f['forwardTo'] ?? $f['ForwardTo'] ?? '') : ''));
 		    if (!preg_match('/^[a-z0-9._+*-]{1,64}$/', $box))
 			throw new \RuntimeException("Forwarding: item {$n}: not a mailbox: `" . mb_substr($box, 0, 64) . '`');
-		    if (!filter_var($to, FILTER_VALIDATE_EMAIL))
+		    if (!\util\Validator::rule('email', $to))
 			throw new \RuntimeException("Forwarding: item {$n}: not an email address: `" . mb_substr($to, 0, 64) . '`');
 		    $p["MailBox{$n}"] = $box;
 		    $p["ForwardTo{$n}"] = $to;

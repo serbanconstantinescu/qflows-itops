@@ -61,7 +61,7 @@ class NodeAppSynoApi extends NodeAppSynology {
 	$api = $text('api');
 	$method = $text('method');
 	$version = $text('version');
-	if ($version !== '' && !preg_match('/^\d{1,3}$/', $version))
+	if ($version !== '' && !\util\Validator::rule('integer', $version, 'any', [ 'digits' => 3 ]))
 	    throw new \RuntimeException('Version: a number, or empty');
 	$params = $value('callParams');
 	if (is_string($params)) {

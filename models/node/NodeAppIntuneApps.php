@@ -72,7 +72,7 @@ class NodeAppIntuneApps extends NodeAppIntune {
 	if (is_array($value) && isset($value['id']))
 	    return \plugins\ITOps\util\Intune::id($value['id'], 'App');
 	$t = trim(\util\Expression::toText($value));
-	if (preg_match(\plugins\ITOps\util\Intune::GUID, $t) || ($base !== self::APPS && preg_match('/^[0-9a-f]{40,}$/i', $t)))
+	if (\util\Validator::rule('uuid', $t) || ($base !== self::APPS && preg_match('/^[0-9a-f]{40,}$/i', $t)))
 	    return $t;
 	[ $all ] = $this->intune->pages($base, [ '$select' => 'id,displayName' ], self::MAX_ITEMS);
 	$found = array_values(array_filter($all, fn($a) => strcasecmp((string)($a['displayName'] ?? ''), $t) === 0));
@@ -89,7 +89,7 @@ class NodeAppIntuneApps extends NodeAppIntune {
 	if ($target !== 'group')
 	    return [ $target, null ];
 	$g = $text('group');
-	if (!preg_match(\plugins\ITOps\util\Intune::GUID, $g))
+	if (!\util\Validator::rule('uuid', $g))
 	    throw new \RuntimeException('Group ID: the Entra group\'s object id (a GUID)');
 	return [ $target, strtolower($g) ];
     }

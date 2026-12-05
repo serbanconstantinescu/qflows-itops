@@ -77,7 +77,7 @@ class NodeAppSynoBackup extends NodeAppSynology {
 	$v = trim(\util\Expression::toText($value));
 	if ($v === '')
 	    throw new \RuntimeException('Task: empty');
-	if (preg_match('/^\d{1,9}$/', $v))
+	if (\util\Validator::rule('integer', $v, 'any', [ 'digits' => 9 ]))
 	    return (int)$v;
 	$found = array_values(array_filter($this->tasks(), fn($t) => strcasecmp($t['name'], $v) === 0));
 	if (!$found)

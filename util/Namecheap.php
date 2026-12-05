@@ -148,7 +148,7 @@ class Namecheap {
 	    throw new \RuntimeException("{$label}: empty");
 	if (preg_match('/[^\x00-\x7f]/', $v) && function_exists('idn_to_ascii'))
 	    $v = (string)idn_to_ascii($v, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
-	if (strlen($v) > 253 || !preg_match('/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/', $v))
+	if (!\util\Validator::rule('hostname', $v, 'any', [ 'domain' => true ]))
 	    throw new \RuntimeException("{$label}: not a domain's name: `" . mb_substr($v, 0, 64) . '`');
 	[ $sld, $tld ] = explode('.', $v, 2);
 	return [ $v, $sld, $tld ];
